@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1120">
+
+  <title>Video Unlock</title>
+
+  <!-- Telegram Mini App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- [Optional] Rewarded Ad Network SDK এখানে যুক্ত করুন -->
+  <!-- <script src="https://YOUR_AD_NETWORK_SDK_URL"></script> -->
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="wrap">
+
+    <!-- Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">▶</div>
+        <div>
+          <h1>Video Unlock</h1>
+          <p>Watch • Unlock • Enjoy</p>
+        </div>
+      </div>
+
+      <button id="profileBtn" class="profile-btn" type="button" aria-label="Profile">
+        👤
+      </button>
+    </header>
+
+    <!-- Video Player -->
+    <section class="player-card" aria-label="Video Player">
+      <div class="player-head">
+        <span>🎬 VIDEO PLAYER</span>
+        <span id="playerTitle">LOCKED</span>
+      </div>
+
+      <div id="playerPlaceholder" class="player-placeholder">
+        <div class="play-icon" aria-hidden="true">🔒</div>
+        <h3>No Video Selected</h3>
+        <p>Select a video and complete its unlock requirements.</p>
+      </div>
+
+      <video
+        id="videoPlayer"
+        controls
+        playsinline
+        preload="metadata"
+        hidden>
+      </video>
+    </section>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-label">SPECIAL REWARD</span>
+        <h2>🎁 Join Premium Group</h2>
+        <p>
+          Complete the required activities
+          to qualify for Premium Channel access.
+        </p>
+        <button id="vipBtn" class="pill-btn" type="button">
+          View Details &amp; Rewards →
+        </button>
+      </div>
+      <div class="hero-decoration" aria-hidden="true">★</div>
+    </section>
+
+    <!-- Content Heading -->
+    <section class="section-heading">
+      <div>
+        <h2>Explore Videos</h2>
+        <p>Choose your favorite content</p>
+      </div>
+      <span class="live-badge">● LIVE LIBRARY</span>
+    </section>
+
+    <!-- Filter / Refresh -->
+    <div class="toolbar">
+      <button id="allContentBtn" class="full-btn" type="button">
+        ↻ View All Content
+      </button>
+    </div>
+
+    <!-- Video Feed -->
+    <section id="feed" class="feed" aria-live="polite">
+      <div class="loading">
+        <div class="loader"></div>
+        <p>Loading videos...</p>
+      </div>
+    </section>
+
+    <!-- Load More -->
+    <button id="loadMoreBtn" class="load-more" type="button" hidden>
+      Load More Posts ↓
+    </button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <button class="nav-item active" id="homeNav" type="button">
+        <span aria-hidden="true">⌂</span>
+        <small>Home</small>
+      </button>
+
+      <button class="nav-item" id="videosNav" type="button">
+        <span aria-hidden="true">▣</span>
+        <small>Videos</small>
+      </button>
+
+      <button class="nav-item" id="profileNav" type="button">
+        <span aria-hidden="true">♙</span>
+        <small>Profile</small>
+      </button>
+    </nav>
+
+  </main>
+
+  <!-- Info Modal (Profile / VIP) -->
+  <div id="infoModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Info</h3>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <button id="modalOkBtn" class="full-btn modal-ok" type="button">OK</button>
+    </div>
+  </div>
+
+  <!-- App JavaScript -->
+  <script src="app.js"></script>
+
+</body>
+</html>
